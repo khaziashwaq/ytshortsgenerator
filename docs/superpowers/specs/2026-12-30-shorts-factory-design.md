@@ -39,3 +39,5 @@ Order: 1-3 with one real Short, then 4, then 5-6, then 7. Each is its own plan.
 - Otto is rebuilt from the description in `SKILL.md`, in one file, so the original can replace him.
 - Sound effects are synthesized in code; music is optional and comes from YouTube's Audio Library.
 - 30 fps rather than 60, to halve render time.
+- Frames are captured directly from the browser. HyperFrames' own renderer was still unfinished after 4.5 minutes on the first Short; the page still follows its format.
+- `final.mp4` stays out of git because two a day would swell the repository. Any video can be remade from its folder.

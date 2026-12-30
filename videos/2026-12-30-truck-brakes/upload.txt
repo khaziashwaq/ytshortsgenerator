@@ -1,0 +1,21 @@
+TITLE (pick one)
+1. Losing Its Brakes Made This Truck Stop
+2. This Truck Needs Air Just to Move
+3. The Mousetrap Hiding Behind Truck Wheels
+
+DESCRIPTION
+Otto tears off a truck's air hose, and the truck stops. Truck spring brakes are held off by air, so losing the air puts them on. That idea is called fail-safe.
+
+The cutaway is simplified. Trucks also use air to brake normally, in a separate chamber. The bakery and the office chair are jokes.
+
+Sources:
+Ontario Air Brake Handbook, trailer brakes: https://www.ontario.ca/document/official-air-brake-handbook/trailer-brake-subsystem
+Georgia Commercial Drivers Manual, 6.2: https://dds.georgia.gov/section-62
+California Commercial Driver Handbook, Section 5: https://www.dmv.ca.gov/portal/dmv/detail/pubs/cdl_htm/sec5
+Ontario Official Air Brake Handbook: https://www.ontario.ca/document/official-air-brake-handbook/spring-parking-and-emergency-brake-subsystem
+US rule 49 CFR 393.41: https://www.law.cornell.edu/cfr/text/49/393.41
+
+#engineering #trucks #howitworks
+
+PINNED COMMENT
+What else is built so that breaking it makes it safer? Best answer might become Otto's next bad day.

@@ -18,6 +18,22 @@ Distilled frame-by-frame from **8 top-performing reels (53.8M combined views, 1.
 
 ---
 
+## Free Pipeline (use this first)
+
+Everything runs on free tools. No ElevenLabs, Epidemic Sound or Higgsfield. Where this section conflicts with the rest of the skill, follow this section.
+
+1. `npm run setup` once per machine.
+2. Pick a topic that is not in `videos.md` and a story shape that is not the previous video's. Shapes are listed in `tools/lib/story.mjs`.
+3. Check each claim against two sites. Then write `videos/<date>-<slug>/story.json`: script, shots, sounds, callouts and sources. Copy the layout of `videos/2026-12-30-truck-brakes/`.
+4. Write `scene.js` with one function per shot. Reuse `kit/`: `people.js` (Otto, Grandma), `props.js` (town, truck, spring, bursts), `stage.js` (light, camera, materials). Add anything reusable to the kit. Never redesign Otto.
+5. `npm run make -- <folder> --draft` makes stills of every shot in seconds. Look at them, fix, repeat.
+6. `npm run make -- <folder>` makes `final.mp4` and checks it.
+7. Write `upload.txt`, add the video to `videos.md` and `data/history.json`, then send `final.mp4` to the owner. Never post without their yes on that video. That yes replaces the script approval below.
+
+Every shot must be a pure function of time: no running totals, no `Math.random()`. Use `rnd(n)`.
+
+---
+
 ## One-Line Mode
 When I give a short idea such as "submarine no power deep in the ocean", make the finished Short without asking questions. This replaces the normal approval step. In this mode, these steps win wherever they conflict with the rest of this skill, including the Channel Profile.
 

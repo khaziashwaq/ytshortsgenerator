@@ -1,0 +1,172 @@
+{
+  "title": "Losing Its Brakes Made This Truck Stop",
+  "topic": "Truck spring brakes: why losing air stops the truck",
+  "shape": "mystery",
+  "titlePattern": "cause-that-should-be-opposite",
+  "ending": "own-goal",
+  "voice": "bm_george",
+  "speed": 1.4,
+  "tail": 0.6,
+  "lines": [
+    {
+      "say": "Otto is on a moving truck, and he just tore off its air hose.",
+      "shots": ["hose",["rolling","moving"],["oops","tore"]
+      ],
+      "key": ["air","hose"
+      ],
+      "sfx": ["hiss",{"name": "rumble","at": "moving"},{"name": "hiss","at": "tore"}
+      ],
+      "call": [{"text": "No brakes?","color": "red","at": -0.3,"for": 1.4,"y": 7},{"text": "Oops","color": "red","at": "hose.","for": 0.9,"y": 7}
+      ]
+    },
+    {
+      "say": "That air works the brakes. So this should end badly.",
+      "shots": ["gauge",["crossing","So"]
+      ],
+      "key": ["brakes"
+      ],
+      "sfx": [{"name": "tick","at": "works"},{"name": "rumble","at": "So"}
+      ],
+      "call": {"text": "No air","color": "red","at": "air","for": 0.9,"y": 7
+      }
+    },
+    {
+      "say": "Instead, the truck screeches to a stop. With no air at all.",
+      "shots": ["screech",["nose","With"]
+      ],
+      "key": ["stop"
+      ],
+      "sfx": [{"name": "screech","at": "truck"},{"name": "thud","at": "stop"},{"name": "boing","at": "With"}
+      ],
+      "gap": 0.25,
+      "call": {"text": "It stopped","at": "With","for": 1.2,"y": 8
+      }
+    },
+    {
+      "say": "So how did breaking the brakes stop the truck?",
+      "shots": ["puzzled"
+      ],
+      "key": ["breaking"
+      ],
+      "sfx": [{"name": "creak","at": "breaking"}
+      ]
+    },
+    {
+      "say": "Picture the obvious design. Air pushes the brakes on.",
+      "shots": ["design",["push","Air"]
+      ],
+      "key": ["pushes"
+      ],
+      "sfx": [{"name": "puff","at": "Air"},{"name": "clunk","at": "on"}
+      ],
+      "call": {"text": "Obvious way","at": "obvious","for": 1.5,"y": 10
+      }
+    },
+    {
+      "say": "Lose the air, and you lose the brakes. And one bakery.",
+      "shots": ["lose",["bakery","And"]
+      ],
+      "key": ["bakery"
+      ],
+      "sfx": [{"name": "hiss","at": "Lose"},{"name": "crash","at": "one"}
+      ],
+      "call": {"text": "Crunch","color": "red","at": "one","for": 1.1
+      },
+      "gap": 0.35
+    },
+    {
+      "say": "So engineers flipped it. Inside sits a huge spring, and it always wants the brakes on.",
+      "shots": ["flip",["spring","Inside"],["grip","always"]
+      ],
+      "key": ["spring","flipped"
+      ],
+      "sfx": [{"name": "boing","at": "spring"},{"name": "clunk","at": "brakes"},{"name": "chime","at": "flipped"}
+      ],
+      "call": {"text": "Spring brake","at": "sits","for": 2.2,"y": 10
+      }
+    },
+    {
+      "say": "In here, air has one job: hold that spring back.",
+      "shots": ["hold"
+      ],
+      "key": ["back"
+      ],
+      "sfx": [{"name": "puff","at": "air"},{"name": "creak","at": "hold"}
+      ],
+      "call": {"text": "Air holds it","at": "hold","for": 1.3,"y": 10
+      }
+    },
+    {
+      "say": "If the air leaks, a buzzer warns the driver. Keep leaking, and the spring wins.",
+      "shots": ["buzzer",["wins","Keep"]
+      ],
+      "key": ["buzzer","wins"
+      ],
+      "sfx": [{"name": "buzzer","at": "buzzer"},{"name": "hiss","at": "Keep"},{"name": "clunk","at": "wins"}
+      ],
+      "call": {"text": "Low air","color": "red","at": "buzzer","for": 1.4,"y": 10
+      }
+    },
+    {
+      "say": "It's a mousetrap, held open by a balloon.",
+      "shots": ["trap"
+      ],
+      "key": ["mousetrap","balloon"
+      ],
+      "sfx": [{"name": "creak","at": "held"},{"name": "bang","at": 2.2},{"name": "snap","at": 2.3}
+      ],
+      "gap": 0.6
+    },
+    {
+      "say": "Engineers call that fail-safe. When it breaks, it breaks the safe way.",
+      "shots": ["failsafe",["proud","When"]
+      ],
+      "key": ["fail-safe"
+      ],
+      "sfx": [{"name": "chime","at": "fail-safe"}
+      ],
+      "call": {"text": "Fail-safe","color": "green","at": "fail-safe","for": 1.6,"y": 10
+      }
+    },
+    {
+      "say": "Otto loved it so much, he fitted one to his office chair.",
+      "shots": ["chair",["chairspring","fitted"]
+      ],
+      "key": ["chair"
+      ],
+      "sfx": [{"name": "clunk","at": "fitted"},{"name": "boing","at": "chair"}
+      ]
+    },
+    {
+      "say": "He's been at work since Tuesday.",
+      "shots": ["stuck"
+      ],
+      "key": ["tuesday"
+      ],
+      "sfx": [{"name": "creak","at": "work"},{"name": "thud","at": 1.9}
+      ],
+      "call": {"text": "Help","color": "red","at": "Tuesday","for": 2,"y": 9
+      }
+    }
+  ],
+  "sources": [
+    {"claim": "Losing the trailer supply line makes the trailer brakes apply by themselves", "url": "https://www.ontario.ca/document/official-air-brake-handbook/trailer-brake-subsystem"},
+    {"claim": "Trailer emergency brakes come on whenever pressure in the emergency line is lost", "url": "https://dds.georgia.gov/section-62"},
+    {
+      "claim": "Strong springs put the brakes on; air pressure holds them back; the trailer brakes come on if the supply line is lost; a warning comes first",
+      "url": "https://www.dmv.ca.gov/portal/dmv/detail/pubs/cdl_htm/sec5"
+    },
+    {
+      "claim": "Below about 60 psi the spring brakes begin to apply because pressure can no longer hold them off",
+      "url": "https://www.ontario.ca/document/official-air-brake-handbook/spring-parking-and-emergency-brake-subsystem"
+    },
+    {
+      "claim": "Parking brakes must be held on by energy other than fluid, air or electricity",
+      "url": "https://www.law.cornell.edu/cfr/text/49/393.41"
+    }
+  ],
+  "jokes": [
+    "The bakery",
+    "The office chair and Tuesday"
+  ]
+}
