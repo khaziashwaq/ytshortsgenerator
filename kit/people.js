@@ -2,7 +2,7 @@
 import { T, C, mat, metal, mesh, box, ball, cyl, group, between, clamp, rnd, sign } from './stage.js';
 
 const LOOKS = {
-  otto: { suit: C.orange, skin: C.skin, glove: C.white, boot: '#80868c', hair: '#17171c' },
+  otto: { suit: C.orange, skin: C.skin, glove: C.white, boot: '#80868c', hair: '#3a3a52' },
   grandma: { suit: '#8a5bb0', skin: '#f3c6a5', glove: '#f3c6a5', boot: '#5b3b52', hair: '#d9d9de' },
 };
 const V = (a) => new T.Vector3(...a);
@@ -112,6 +112,7 @@ export function makePerson(who, scene) {
     },
     hide() { root.visible = false; },
   };
+  head.traverse((o) => { if (o !== head.children[0]) o.castShadow = false; }); // small face parts would cast beard-like shadows
   void torso; person.hide();
   return person;
 }

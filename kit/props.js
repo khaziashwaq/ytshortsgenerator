@@ -1,5 +1,5 @@
 // Reusable scenery and machines. Each maker returns a group plus the parts a scene may move.
-import { T, C, mat, metal, glow, ghost, mesh, box, ball, cyl, group, rnd, sign, clamp } from './stage.js';
+import { T, C, mat, metal, glow, ghost, mesh, box, ball, cyl, group, rnd, sign, clamp, studioFloor } from './stage.js';
 
 /** Grass, a road along z, houses, trees and clouds. scroll moves the world to fake driving. */
 export function makeTown(scene) {
@@ -25,9 +25,9 @@ export function makeTown(scene) {
 }
 
 /** A plain set for cutaways and diagrams. */
-export function makeStudio(scene, color = '#4b7391') {
+export function makeStudio(scene) {
   const g = group(scene);
-  mesh(new T.PlaneGeometry(120, 120), mat(color, { roughness: 0.95 }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  mesh(new T.PlaneGeometry(120, 120), studioFloor, g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
   mesh(cyl(4.4, 0.24, 4.3, 64), mat('#e9eef2', { roughness: 0.7 }), g, [0, 0.12, 0]);
   return { g };
 }

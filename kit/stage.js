@@ -1,7 +1,6 @@
 // Renderer, light, materials and small helpers shared by every scene.
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 export { T };
 
 export const C = {
@@ -18,12 +17,32 @@ export const pop = (t, a = 0, d = 0.28) => { const u = clamp((t - a) / d); retur
 /** repeatable pseudo-random number in 0..1 */
 export const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
+// Comic look: three flat shades per colour, and a black outline that thins with distance.
+const steps = new T.DataTexture(new Uint8Array([120, 200, 255]), 3, 1, T.RedFormat);
+steps.minFilter = steps.magFilter = T.NearestFilter; steps.needsUpdate = true;
+const ink = new T.ShaderMaterial({
+  side: T.BackSide,
+  vertexShader: `void main() {
+    vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+    vec2 n = (projectionMatrix * vec4(normalMatrix * normal, 0.)).xy;
+    p.xy += normalize(n + 1e-5) * min(10., 85. / p.w) / vec2(1080., 1920.) * p.w;
+    gl_Position = p;
+  }`,
+  fragmentShader: 'void main() { gl_FragColor = vec4(.03, .025, .05, 1.); }',
+});
+
 const mats = new Map();
 export function mat(color, o = {}) {
   const key = color + JSON.stringify(o);
-  if (!mats.has(key)) mats.set(key, new T.MeshStandardMaterial({ color, roughness: 0.75, ...o }));
+  if (!mats.has(key)) {
+    const { roughness, metalness, ...rest } = o; // shine settings have no meaning in the comic look
+    const m = new T.MeshToonMaterial({ color, gradientMap: steps, ...rest }), h = {};
+    m.color.getHSL(h); m.color.setHSL(h.h, Math.min(1, h.s * 1.15), h.l);
+    mats.set(key, m);
+  }
   return mats.get(key);
 }
+export const studioFloor = new T.MeshToonMaterial({ gradientMap: steps });
 export const metal = (color = C.steel) => mat(color, { roughness: 0.38, metalness: 0.6 });
 export const glow = (color, k = 0.9) => mat(color, { emissive: color, emissiveIntensity: k });
 export const ghost = (color = C.xray, opacity = 0.28) => mat(color, { transparent: true, opacity, depthWrite: false, side: T.DoubleSide });
@@ -34,6 +53,9 @@ export function mesh(geo, material, parent, pos = [0, 0, 0], rot = [0, 0, 0], sc
   Array.isArray(scale) ? m.scale.set(...scale) : m.scale.setScalar(scale);
   m.castShadow = !m.material.transparent; m.receiveShadow = true;
   parent?.add(m);
+  if (!m.material.transparent && geo.type !== 'PlaneGeometry') { // outline follows the shape even if a scene swaps its geometry
+    const line = new T.Mesh(geo, ink); Object.defineProperty(line, 'geometry', { get: () => m.geometry }); m.add(line);
+  }
   return m;
 }
 export const box = (w, h, d, r = 0.06) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2, h / 2, d / 2));
@@ -63,25 +85,23 @@ export function sign(text, { w = 2, h = 0.6, bg = C.white, fg = C.black, size = 
   paint();
   const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
   document.fonts.load('900 40px Kit').then(() => { paint(); map.needsUpdate = true; }); // the font arrives after the first paint
-  return mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map, roughness: 0.8, transparent: !bg }), parent, pos, rot);
+  return mesh(new T.PlaneGeometry(w, h), new T.MeshToonMaterial({ map, gradientMap: steps, transparent: !bg }), parent, pos, rot);
 }
 
 export function makeStage(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(1080, 1920, false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+  renderer.toneMapping = T.NoToneMapping;
   const scene = new T.Scene();
-  const pm = new T.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 
   const sky = document.createElement('canvas'); sky.width = 4; sky.height = 512;
   const paint = (top, low) => { const x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, top); g.addColorStop(0.75, low); x.fillStyle = g; x.fillRect(0, 0, 4, 512); };
   const skyTex = new T.CanvasTexture(sky); skyTex.colorSpace = T.SRGBColorSpace; scene.background = skyTex;
   scene.fog = new T.Fog('#dcebf5', 30, 95);
 
-  scene.add(new T.HemisphereLight('#dcebfa', '#8a9a70', 1.05));
-  const sun = new T.DirectionalLight('#fff3dc', 2.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(new T.HemisphereLight('#dcebfa', '#8a9a70', 1.5));
+  const sun = new T.DirectionalLight('#fff3dc', 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 50 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun, sun.target);
   const camera = new T.PerspectiveCamera(40, 1080 / 1920, 0.1, 300);
@@ -92,9 +112,9 @@ export function makeStage(canvas) {
     /** 'day' | 'studio' | 'alarm' */
     mood(name) {
       if (name === mood) return; mood = name;
-      const m = { day: ['#5fa6e0', '#dcebf5'], studio: ['#27425f', '#6d93b3'], alarm: ['#6d1f1f', '#d9705c'] }[name];
+      const m = { day: ['#2f9bff', '#a8e4ff', '#4b7391'], studio: ['#0c8f96', '#7fe3cf', '#27aaa4'], alarm: ['#b3162a', '#ff8a5c', '#d8412f'] }[name];
       if (!m) throw new Error(`Unknown mood "${name}"`);
-      paint(...m); skyTex.needsUpdate = true; scene.fog.color.set(m[1]);
+      paint(...m); skyTex.needsUpdate = true; scene.fog.color.set(m[1]); studioFloor.color.set(m[2]);
     },
     /** Put the camera at `pos` looking at `aim`; the sun follows the aim so shadows stay sharp. */
     cam(pos, aim, fov = 40, shake = 0, t = 0, roll = 0) {
