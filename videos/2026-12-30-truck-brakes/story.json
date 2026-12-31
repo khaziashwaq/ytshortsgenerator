@@ -27,7 +27,7 @@
       ],
       "sfx": [{"name": "tick","at": "works"},{"name": "rumble","at": "So"}
       ],
-      "call": {"text": "No air","color": "red","at": "air","for": 0.9,"y": 7
+      "call": {"text": "No air","color": "white","at": "air","for": 0.9,"y": 7
       }
     },
     {
@@ -104,7 +104,7 @@
       ],
       "sfx": [{"name": "buzzer","at": "buzzer"},{"name": "hiss","at": "Keep"},{"name": "clunk","at": "wins"}
       ],
-      "call": {"text": "Low air","color": "red","at": "buzzer","for": 1.4,"y": 10
+      "call": {"text": "Low air","color": "white","at": "buzzer","for": 1.4,"y": 10
       }
     },
     {

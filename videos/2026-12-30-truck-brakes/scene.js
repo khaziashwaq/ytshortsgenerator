@@ -80,7 +80,9 @@ function onTruck(t, face, from, to, u) {
   // Otto faces +x, so his right hand (body +x) is toward -z.
   const hx = 1.05 + h[2], hz = -1.05 - h[0], hy = 1 + h[1], tip = [hx + 0.35 + wob * 0.1, hy + 0.75 + Math.sin(t * 29) * 0.12, hz - 0.15 + Math.sin(t * 21) * 0.25];
   hose.set([[0.9, 1.7, -0.45], [1.7, 1.5, -0.8], [1.8, 1.8, -1.5], [hx, hy, hz], tip]);
-  air.at(tip, (t * 1.7) % 0.45 + 0.05); stage.dolly(from, to, u, 0.02, t);
+  if (face.mouth !== 'grit') air.at(tip, (t * 1.7) % 0.45 + 0.05); // puffs would cover his eyes in the close-up
+  town.sides[1].visible = false; // trees on this side pass between the camera and Otto
+  stage.dolly(from, to, u, 0.02, t);
 }
 const S = {
   hose: ({ t, u }) => onTruck(t + 1, { mouth: 'scream', brow: 1.6, look: [0.5, 0.2], pupils: 0.8 }, [[7.6, 3.2, -0.4], [0.9, 2.65, -1.15], 36], [[6.4, 3.2, -0.8], [1, 2.8, -1.15], 36], u),

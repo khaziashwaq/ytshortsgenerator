@@ -92,6 +92,7 @@ if (!a) bad.push('no sound');
 const scan = say('ffmpeg', ['-i', `${dir}/final.mp4`, '-vf', 'blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=1.2', '-af', 'ebur128', '-f', 'null', '-']).stderr;
 if (/black_start/.test(scan)) bad.push('has black frames');
 if (/freeze_start/.test(scan)) bad.push(`picture freezes at ${scan.match(/freeze_start: ([\d.]+)/)[1]}s`);
+const flash = say(py, ['-I', `${root}/tools/flash.py`, `${dir}/final.mp4`]); if (flash.status) bad.push(flash.stderr.trim());
 const lufs = Number(scan.match(/I:\s+(-?[\d.]+) LUFS/g)?.at(-1)?.match(/-?[\d.]+/)[0]);
 if (!(lufs > -17 && lufs < -12)) bad.push(`loudness is ${lufs} LUFS, expected about -14`);
 if (bad.length) stop(`final.mp4 was made but failed its check: ${bad.join('; ')}`);

@@ -30,6 +30,8 @@ Everything runs on free tools. No ElevenLabs, Epidemic Sound or Higgsfield. Wher
 6. `npm run make -- <folder>` makes `final.mp4` and checks it.
 7. Write `upload.txt`, add the video to `videos.md` and `data/history.json`, then send `final.mp4` to the owner. Never post without their yes on that video. That yes replaces the script approval below.
 
+**Look:** comic. Black outlines and flat, bold colour come from `kit/stage.js`. This replaces the daylight toy look described further down. Keep jokes and topics aimed at teens and adults. On red scenes use white callouts, because red ones disappear.
+
 Every shot must be a pure function of time: no running totals, no `Math.random()`. Use `rnd(n)`.
 
 ---
