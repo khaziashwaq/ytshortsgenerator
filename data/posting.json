@@ -10,8 +10,9 @@
     },
     {
       "id": "2027-01-01-gas-nozzle",
-      "state": "approved",
-      "publishAt": "private"
+      "state": "uploaded as private",
+      "publishAt": "private",
+      "videoId": "Zg_tK-2KV9o"
     }
   ],
   "signIn": "working"
