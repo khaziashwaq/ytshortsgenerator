@@ -18,8 +18,10 @@
     },
     {
       "id": "2027-01-02-toilet-flush",
-      "state": "approved",
-      "publishAt": "2027-01-02T16:00:00Z"
+      "state": "scheduled",
+      "publishAt": "2027-01-02T16:00:00Z",
+      "videoId": "7FSyw1medqg",
+      "onYouTube": "private, uploaded"
     }
   ],
   "signIn": "working"
