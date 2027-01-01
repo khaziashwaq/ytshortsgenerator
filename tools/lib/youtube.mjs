@@ -13,9 +13,10 @@ export function details(story, upload) {
 /** Posts that still need doing. A rehearsal is made and checked but never uploaded. */
 export const todo = (posts) => posts.filter((p) => ['approved', 'rehearsal'].includes(p.state));
 
-/** The publish settings: a future time is scheduled, otherwise it goes public at once. */
+/** The publish settings: "private" stays private, a future time is scheduled, otherwise it goes public at once. */
 export function status(publishAt, madeForKids, now = Date.now()) {
   if (typeof madeForKids !== 'boolean') throw new Error('The owner has not said whether the channel is made for kids.');
+  if (publishAt === 'private') return { selfDeclaredMadeForKids: madeForKids, privacyStatus: 'private' };
   const at = publishAt ? Date.parse(publishAt) : now;
   if (Number.isNaN(at)) throw new Error(`"${publishAt}" is not a time.`);
   const base = { selfDeclaredMadeForKids: madeForKids };

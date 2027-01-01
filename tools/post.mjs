@@ -25,7 +25,7 @@ for (const p of jobs) {
     if (p.state === 'rehearsal') { p.state = 'rehearsed'; p.bytes = bytes.length; } else if (!yt) { p.error = 'Waiting for the YouTube sign-in.'; } else {
       const st = status(p.publishAt, plan.madeForKids), there = await yt.find(info.title); // stops a second copy after a manual upload or a rerun
       if (there) Object.assign(p, { state: 'already on YouTube', videoId: there });
-      else { const r = await yt.upload(bytes, info, st); Object.assign(p, { state: st.publishAt ? 'scheduled' : 'posted', videoId: r.id, ...(r.warning && { warning: r.warning }) }); }
+      else { const r = await yt.upload(bytes, info, st); Object.assign(p, { state: st.publishAt ? 'scheduled' : st.privacyStatus === 'private' ? 'uploaded as private' : 'posted', videoId: r.id, ...(r.warning && { warning: r.warning }) }); }
     }
   } catch (e) { p.error = e.message; failed = true; }
   console.log(`${p.id}: ${p.state}${p.error ? `, ${p.error}` : ''}`); save();

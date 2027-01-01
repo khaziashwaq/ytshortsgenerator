@@ -5,14 +5,12 @@
     {
       "id": "2026-12-30-truck-brakes",
       "state": "approved",
-      "publishAt": "2027-01-02T16:00:00Z",
-      "error": "Waiting for the YouTube sign-in."
+      "publishAt": "private"
     },
     {
       "id": "2027-01-01-gas-nozzle",
-      "state": "approved",
-      "publishAt": "2027-01-03T16:00:00Z",
-      "error": "Waiting for the YouTube sign-in."
+      "state": "on hold",
+      "publishAt": "2027-01-03T16:00:00Z"
     }
   ],
   "signIn": "not set up"

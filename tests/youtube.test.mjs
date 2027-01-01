@@ -26,6 +26,7 @@ test('a future time is scheduled, a past one goes public', () => {
   assert.deepEqual(status('2027-01-02T16:00:00Z', false, now), { selfDeclaredMadeForKids: false, privacyStatus: 'private', publishAt: '2027-01-02T16:00:00.000Z' });
   assert.equal(status('2027-01-01T16:00:00Z', false, now).privacyStatus, 'public');
 });
+test('private stays private, with no publish time', () => assert.deepEqual(status('private', true, now), { selfDeclaredMadeForKids: true, privacyStatus: 'private' }));
 test('nothing posts until the owner answers the kids question', () => assert.throws(() => status(null, null, now), /made for kids/));
 test('a bad time is refused', () => assert.throws(() => status('soon', false, now), /not a time/));
 test('a sign-in for another channel is refused', () => assert.rejects(open(fake({ channel: 'OTHER' })), /different YouTube channel/));
