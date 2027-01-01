@@ -6,13 +6,15 @@
       "id": "2026-12-30-truck-brakes",
       "state": "already on YouTube",
       "publishAt": "private",
-      "videoId": "1H4zH4GQEEU"
+      "videoId": "1H4zH4GQEEU",
+      "onYouTube": "public, processed"
     },
     {
       "id": "2027-01-01-gas-nozzle",
       "state": "uploaded as private",
       "publishAt": "private",
-      "videoId": "Zg_tK-2KV9o"
+      "videoId": "Zg_tK-2KV9o",
+      "onYouTube": "private, processed"
     }
   ],
   "signIn": "working",
