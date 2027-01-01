@@ -29,6 +29,7 @@ Everything runs on free tools. No ElevenLabs, Epidemic Sound or Higgsfield. Wher
 5. `npm run make -- <folder> --draft` makes stills of every shot in seconds. Look at them, fix, repeat.
 6. `npm run make -- <folder>` makes `final.mp4` and checks it.
 7. Write `upload.txt`, add the video to `videos.md` and `data/history.json`, then send `final.mp4` to the owner. Never post without their yes on that video. That yes replaces the script approval below.
+8. Once the owner approves that video, add it to `data/posting.json` and push. See `docs/posting-setup.md`.
 
 **Look:** comic. Black outlines and flat, bold colour come from `kit/stage.js`. This replaces the daylight toy look described further down. Keep jokes and topics aimed at teens and adults. On red scenes use white callouts, because red ones disappear.
 
