@@ -58,6 +58,9 @@ FX = {
     "gush": lambda: env(band(noise(1.5), 250, 2600) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * T(1.5))), 0.03, 1.3) * 0.9,
     "splat": lambda: add(env(band(noise(0.3), 250, 3200), 0.001, 6) * 1.2, env(tone(320, 90, 0.16, 0.5), 0.001, 6) * 0.7),
     "slurp": lambda: env(band(noise(0.7), 700, 3000) * (0.55 + 0.45 * np.sin(2 * np.pi * 21 * T(0.7))), 0.05, 1.5) * 1.1,
+    "flush": lambda: env(band(noise(2.6), 180, 2200) * (0.75 + 0.25 * np.sin(2 * np.pi * (5 * T(2.6) + 2 * T(2.6) ** 2))), 0.12, 1.4) * 1.0,
+    "gurgle": lambda: add(*[later(env(tone(150 + 60 * (i % 3), 330 + 70 * (i % 4), 0.1), 0.004, 4) * (0.5 + 0.1 * (i % 3)), 0.085 * i + 0.02 * (i % 2)) for i in range(9)]),
+    "burp": lambda: env(band(np.sign(np.sin(2 * np.pi * np.cumsum(98 - 30 * T(0.75) / 0.75 + 9 * np.sin(2 * np.pi * 17 * T(0.75))) / SR)), 90, 1100) * (0.7 + 0.3 * np.sin(2 * np.pi * 23 * T(0.75))), 0.03, 1.6) * 0.75,
     "tick": lambda: env(tone(1900, 1700, 0.04), 0.0005, 6) * 0.5,
 }
 

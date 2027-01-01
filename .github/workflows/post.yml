@@ -1,4 +1,4 @@
-# Posts approved Shorts. Runs only when data/posting.json changes, which happens only after the owner approves a video.
+# Posts approved Shorts. Runs only when data/posting.json changes, once a video has passed its checks.
 name: Post approved Shorts
 on:
   push:

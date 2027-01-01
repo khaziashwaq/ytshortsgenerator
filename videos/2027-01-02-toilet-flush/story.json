@@ -1,0 +1,23 @@
+{
+  "title": "Why Does a Toilet Burp?",
+  "topic": "Toilet siphon: why a flush keeps pulling by itself and then gurgles",
+  "shape": "mystery", "titlePattern": "why-does-silly-question", "ending": "blamed-otto",
+  "voice": "bm_george", "speed": 1.35, "tail": 0.8,
+  "lines": [
+    { "say": "A toilet has no motor. So what is pulling so hard?", "shots": ["whoosh", ["peek", "So"]], "key": ["motor", "pulling"], "sfx": ["flush", {"name": "creak", "at": "pulling"}], "call": {"text": "Whoa!", "at": -0.3, "for": 1.3, "y": 7} },
+    { "say": "Press the handle, and a whole tank of water rushes into the bowl.", "shots": ["press", ["rush", "whole"]], "key": ["handle", "rushes"], "sfx": [{"name": "clunk", "at": "handle"}, {"name": "flush", "at": "whole"}] },
+    { "say": "Behind the bowl hides a pipe with a big bend. Most days, it just holds the water in.", "shots": ["bend", ["hold", "Most"]], "key": ["bend"], "sfx": [{"name": "chime", "at": "bend"}, {"name": "tick", "at": "holds"}], "call": {"text": "Big bend", "at": "big", "for": 1.4, "y": 7} },
+    { "say": "But fill the bowl fast, and water climbs right over the top.", "shots": ["climb"], "key": ["over"], "sfx": [{"name": "flush", "at": "fill", "gain": 0.6}, {"name": "boing", "at": "over"}] },
+    { "say": "Now the falling water pulls the rest along behind it.", "shots": ["pull"], "key": ["pulls"], "sfx": [{"name": "slurp", "at": "pulls"}] },
+    { "say": "Like friends on a slide, all holding hands. One goes, everybody goes!", "shots": ["slide", ["slideGo", "One"]], "key": ["slide", "everybody"], "sfx": [{"name": "creak", "at": "holding"}, {"name": "whoosh", "at": "One"}, {"name": "boing", "at": "everybody"}] },
+    { "say": "That's a siphon. It keeps pulling until it swallows air.", "shots": ["drain"], "key": ["siphon", "air"], "sfx": [{"name": "slurp", "at": "keeps"}, {"name": "gurgle", "at": "swallows"}], "call": {"text": "Siphon", "at": "siphon", "for": 1.3, "y": 7} },
+    { "say": "So that big gurgle at the end? That's your toilet burping.", "shots": ["listen", ["burp", "toilet"]], "key": ["burping"], "sfx": [{"name": "gurgle", "at": "gurgle"}, {"name": "burp", "at": "burping"}], "gap": 0.75 },
+    { "say": "It wasn't Otto. This time.", "shots": ["blame"], "key": ["Otto"], "sfx": [{"name": "burp", "at": 1.55, "gain": 0.7}] }
+  ],
+  "sources": [
+    { "claim": "Fast water from the tank starts the siphon; air entering the tube ends it with a gurgle", "url": "https://home.howstuffworks.com/toilet2.htm" },
+    { "claim": "How a siphon toilet flushes", "url": "https://assist.kohler.com/en/toilets-and-seats/How-a-Toilet-Flushes" },
+    { "claim": "Water rises over the trapway arch and siphons until air gets in", "url": "https://www.thisoldhouse.com/plumbing/how-does-a-siphon-work" }
+  ],
+  "jokes": ["The toilet paper", "The burp"]
+}

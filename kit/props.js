@@ -129,3 +129,31 @@ export function makeNozzle(scene) {
   const X = new T.Vector3(1, 0, 0);
   return { g, hole, lever, point(tip, dir) { g.visible = true; const d = new T.Vector3(...dir).normalize(); g.quaternion.setFromUnitVectors(X, d); g.position.set(...tip).addScaledVector(d, -0.75 * g.scale.x); return (x, y = 0) => new T.Vector3(x, y, 0).multiplyScalar(g.scale.x).applyQuaternion(g.quaternion).add(g.position).toArray(); } };
 }
+
+/** Bathroom corner: tiled wall at z = -1.9 and a floor. */
+export function makeBathroom(scene) {
+  const g = group(scene); mesh(new T.PlaneGeometry(30, 20), '#f4e3c3', g, [0, 0, 2], [-Math.PI / 2, 0, 0]); mesh(new T.PlaneGeometry(30, 16), '#4cc3d9', g, [0, 8, -1.9]);
+  for (let i = -12; i <= 12; i++) mesh(new T.PlaneGeometry(0.04, 16), '#8fe0ee', g, [i * 1.1, 8, -1.89]); for (let i = 0; i < 14; i++) mesh(new T.PlaneGeometry(30, 0.04), '#8fe0ee', g, [0, i * 1.1, -1.89]);
+  mesh(box(30, 0.3, 0.12), '#ffffff', g, [0, 0.15, -1.85]); return { g };
+}
+/** Toilet facing +z, rim at y = 1.35. swirl(turns, level) spins the water; press(0-1) pushes the handle. */
+export function makeToilet(scene) {
+  const g = group(scene), white = mat('#f7fafc'), water = mat('#2f9be8');
+  mesh(cyl(0.5, 0.75, 0.55, 40), white, g, [0, 0.37, -0.1]); mesh(cyl(0.5, 0.7, 0.86, 48), white, g, [0, 1.0, 0], [0, 0, 0], [1, 1, 1.1]);
+  mesh(new T.TorusGeometry(0.76, 0.13, 14, 56), white, g, [0, 1.36, 0], [Math.PI / 2, 0, 0], [1, 1.1, 1]);
+  mesh(box(1.9, 1.5, 0.62, 0.12), white, g, [0, 2.2, -1.25]); mesh(box(2.05, 0.18, 0.75, 0.07), white, g, [0, 3.02, -1.25]);
+  const lid = mesh(cyl(0.84, 0.09, 0.84, 48), white, g, [0, 2.15, -0.84], [Math.PI / 2 - 0.12, 0, 0]);
+  const handle = group(g, [-0.72, 2.62, -0.9]); mesh(box(0.42, 0.1, 0.1, 0.04), metal('#c6ccd1'), handle, [0.14, 0, 0]);
+  const pool = group(g, [0, 1.37, 0]); mesh(new T.CircleGeometry(0.72, 48), water, pool, [0, 0, 0], [-Math.PI / 2, 0, 0], [1, 1.1, 1]); mesh(new T.CircleGeometry(0.15, 24), '#123a63', pool, [0, 0.012, 0], [-Math.PI / 2, 0, 0]);
+  const arcs = [0.25, 0.4, 0.56].flatMap((r, i) => [0, 1, 2].map((k) => mesh(new T.TorusGeometry(r, 0.025, 6, 24, 1.3), glow('#dff4ff', 0.6), pool, [0, 0.02, 0], [-Math.PI / 2, 0, k * 2.1 + i * 0.7])));
+  return { g, lid, swirl(turns, on = 1) { arcs.forEach((a, i) => { a.visible = on > 0.05; a.rotation.z = Math.floor(i / 3) * 0.7 + (i % 3) * 2.1 - turns * (7 - Math.floor(i / 3) * 1.4); }); }, press(k) { handle.rotation.z = -0.55 * k; } };
+}
+/** Strip of paper through points, `w` wide along x. */
+export function makeRibbon(scene, color = '#ffffff') {
+  const m = new T.Mesh(new T.BufferGeometry(), mat(color, { side: T.DoubleSide })); scene.add(m); m.castShadow = true;
+  return { m, set(points, w = 0.4) {
+    m.visible = true; const c = new T.CatmullRomCurve3(points.map((p) => new T.Vector3(...p))).getPoints(48), v = [], ix = [];
+    c.forEach((p, i) => { v.push(p.x - w / 2, p.y, p.z, p.x + w / 2, p.y, p.z); if (i) { const k = i * 2; ix.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
+    m.geometry.dispose(); m.geometry = new T.BufferGeometry(); m.geometry.setAttribute('position', new T.Float32BufferAttribute(v, 3)); m.geometry.setIndex(ix); m.geometry.computeVertexNormals();
+  } };
+}
