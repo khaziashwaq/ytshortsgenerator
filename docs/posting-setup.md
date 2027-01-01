@@ -9,7 +9,8 @@ Never paste these values into a chat or a file. This repository is public. They 
 **2. Describe the app**
 1. Open https://console.cloud.google.com/auth/overview and press **Get started**.
 2. App name `How It Fails uploader`, your own email, audience **External**. Finish.
-3. Open **Audience** and press **Publish app**, so it says **In production**. If it stays on "Testing", the sign-in stops working every 7 days.
+3. Open **Branding**. Home page: `https://github.com/khaziashwaq/ytshortsgenerator`. Privacy policy: `https://github.com/khaziashwaq/ytshortsgenerator/blob/claude/beautiful-fermi-sgy06m/docs/privacy.md`. Authorized domain: `github.com`. Save.
+4. Open **Audience** and press **Publish app**, so it says **In production**. If it stays on "Testing", the sign-in stops working every 7 days.
 
 **3. Make the key**
 1. Open **Clients**, then **Create client**. Type: **Web application**.
