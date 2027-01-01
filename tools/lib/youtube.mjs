@@ -1,13 +1,10 @@
 // Talks to YouTube. `fetch` is passed in so tests can stand in for it.
 const API = 'https://www.googleapis.com';
 
-/** Title, description and tags from a video folder's story and upload.txt. */
-export function details(story, upload) {
-  const description = upload.split(/^DESCRIPTION\s*$/m)[1]?.split(/^PINNED COMMENT\s*$/m)[0].trim();
-  if (!description) throw new Error('upload.txt has no DESCRIPTION part.');
-  if (!story.title || story.title.length > 100) throw new Error('The title must be 1-100 characters.');
-  if (Buffer.byteLength(description) > 5000 || /[<>]/.test(description + story.title)) throw new Error('The description is too long, or the text contains < or >.');
-  return { title: story.title, description, tags: [...description.matchAll(/#(\w+)/g)].map((m) => m[1]) };
+/** What YouTube is told about a video. The owner wants no description; sources stay in story.json. */
+export function details(story) {
+  if (!story.title || story.title.length > 100 || /[<>]/.test(story.title)) throw new Error('The title must be 1-100 characters without < or >.');
+  return { title: story.title, description: '' };
 }
 
 /** Posts that still need doing. A rehearsal is made and checked but never uploaded. */
@@ -45,6 +42,11 @@ export async function connect({ fetch, clientId, clientSecret, refreshToken, cha
         page = r.nextPageToken ?? '';
       } while (page);
       return null;
+    },
+    /** What YouTube says now about videos already sent: { id: 'private, processed' }. Missing ones are 'not found'. */
+    async check(ids) {
+      const r = await get(`videos?part=status&id=${ids.join(',')}`, 'Checking the videos'), got = Object.fromEntries(r.items.map((v) => [v.id, [v.status.privacyStatus, v.status.uploadStatus, v.status.failureReason ?? v.status.rejectionReason].filter(Boolean).join(', ')]));
+      return Object.fromEntries(ids.map((id) => [id, got[id] ?? 'not found']));
     },
     async upload(bytes, info, st) {
       const start = await ask(fetch, `${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {

@@ -21,7 +21,7 @@ for (const p of jobs) {
   const dir = `videos/${p.id}`;
   try {
     delete p.error;
-    const info = details(JSON.parse(fs.readFileSync(`${dir}/story.json`, 'utf8')), fs.readFileSync(`${dir}/upload.txt`, 'utf8')), bytes = fs.readFileSync(`${dir}/final.mp4`);
+    const info = details(JSON.parse(fs.readFileSync(`${dir}/story.json`, 'utf8'))), bytes = fs.readFileSync(`${dir}/final.mp4`);
     if (p.state === 'rehearsal') { p.state = 'rehearsed'; p.bytes = bytes.length; } else if (!yt) { p.error = 'Waiting for the YouTube sign-in.'; } else {
       const st = status(p.publishAt, plan.madeForKids), there = await yt.find(info.title); // stops a second copy after a manual upload or a rerun
       if (there) Object.assign(p, { state: 'already on YouTube', videoId: there });
@@ -29,5 +29,9 @@ for (const p of jobs) {
     }
   } catch (e) { p.error = e.message; failed = true; }
   console.log(`${p.id}: ${p.state}${p.error ? `, ${p.error}` : ''}`); save();
+}
+const sent = plan.posts.filter((p) => p.videoId);
+if (yt && sent.length) {
+  try { const now = await yt.check(sent.slice(-50).map((p) => p.videoId)); for (const p of sent) if (now[p.videoId]) { p.onYouTube = now[p.videoId]; console.log(`${p.id}: YouTube says ${p.onYouTube}`); } save(); } catch (e) { console.log(e.message); failed = true; }
 }
 process.exitCode = failed ? 1 : 0;
