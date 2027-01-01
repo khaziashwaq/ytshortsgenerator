@@ -33,9 +33,6 @@ Open https://github.com/khaziashwaq/ytshortsgenerator/settings/secrets/actions a
 | `YT_CLIENT_SECRET` | Client secret |
 | `YT_REFRESH_TOKEN` | Refresh token |
 
-**6. Comments**
-In YouTube Studio, open **Settings > Upload defaults** and turn comments on. The uploader cannot change that, and it cannot pin a comment.
-
 To cut access at any time: https://myaccount.google.com/connections
 
 ## How posting works
