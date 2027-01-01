@@ -28,8 +28,15 @@ console.log('story: OK');
 
 // 2. voice, reused until the words change
 const spoken = JSON.stringify([story.lines.map((l) => [l.say, l.speak, l.gap, l.speed]), story.voice, story.speed, story.tail]);
+const keep = `${dir}/voice`, same = (p) => fs.existsSync(`${p}/spoken.txt`) && fs.readFileSync(`${p}/spoken.txt`, 'utf8') === spoken;
+// The approved voice is saved with the video, so a remake on another machine sounds and moves the same.
+if (same(keep)) { fs.copyFileSync(`${keep}/voice.flac`, `${out}/voice.wav`); for (const f of ['timing.json', 'spoken.txt']) fs.copyFileSync(`${keep}/${f}`, `${out}/${f}`); }
 if (!fs.existsSync(`${out}/spoken.txt`) || fs.readFileSync(`${out}/spoken.txt`, 'utf8') !== spoken) {
   run(py, ['tools/voice.py', `${dir}/story.json`, out]); fs.writeFileSync(`${out}/spoken.txt`, spoken);
+}
+if (!same(keep)) {
+  fs.mkdirSync(keep, { recursive: true }); run('ffmpeg', ['-v', 'error', '-y', '-i', `${out}/voice.wav`, '-c:a', 'flac', `${keep}/voice.flac`]);
+  for (const f of ['timing.json', 'spoken.txt']) fs.copyFileSync(`${out}/${f}`, `${keep}/${f}`);
 }
 const timing = read(`${out}/timing.json`);
 console.log(`length: ${timing.duration}s`);

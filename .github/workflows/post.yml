@@ -1,0 +1,50 @@
+# Posts approved Shorts. Runs only when data/posting.json changes, which happens only after the owner approves a video.
+name: Post approved Shorts
+on:
+  push:
+    branches: [main, 'claude/beautiful-fermi-sgy06m']
+    paths: [data/posting.json]
+concurrency: { group: post }
+permissions: { contents: read }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { ids: '${{ steps.list.outputs.ids }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "ids=$(node tools/post.mjs --list)" >> "$GITHUB_OUTPUT"
+      - if: steps.list.outputs.ids != ''
+        env: { IDS: '${{ steps.list.outputs.ids }}' }
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          npm ci && npm install --no-save playwright && npx playwright install --with-deps chromium
+          python3 -m venv .venv && .venv/bin/pip install -q numpy soundfile
+          for id in $IDS; do node tools/make.mjs "videos/$id"; done
+      - if: steps.list.outputs.ids != ''
+        uses: actions/upload-artifact@v4
+        with: { name: videos, path: 'videos/*/final.mp4', retention-days: 7, if-no-files-found: error }
+  post: # separate from making, so no installed package ever runs beside the sign-in
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - if: needs.make.outputs.ids != ''
+        uses: actions/download-artifact@v4
+        with: { name: videos, path: videos }
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node tools/post.mjs
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posting.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record posting results"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
