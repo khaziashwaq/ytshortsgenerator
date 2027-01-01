@@ -7,7 +7,7 @@ export const SHAPES = {
   timeline: 'The same few seconds, moment by moment, with the clock on screen.',
   myth: 'Everyone believes X. Test it. It fails for an interesting reason.',
 };
-const WORDS = [75, 175];
+const WORDS = [60, 175], FIRST_LINE = 14;
 const words = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []);
 const opening = (s) => words(s ?? '').slice(0, 2).join(' ').toLowerCase();
 
@@ -24,6 +24,7 @@ export function checkStory(story, history) {
   }
   const lines = story.lines ?? [];
   if (prev && opening(prev.opening) === opening(lines[0]?.say)) out.push('Same opening words as the previous video.');
+  if (words(lines[0]?.say ?? '').length > FIRST_LINE) out.push(`The first line must be ${FIRST_LINE} words or fewer.`);
   lines.forEach((l, i) => {
     if (!words(l.say ?? '').length) out.push(`Line ${i + 1} has no words.`);
     if (!l.shots?.length) out.push(`Line ${i + 1} has no shot.`);

@@ -40,7 +40,7 @@ if (!same(keep)) {
 }
 const timing = read(`${out}/timing.json`);
 console.log(`length: ${timing.duration}s`);
-if (timing.duration < 25 || timing.duration > 45) stop(`the voice runs ${timing.duration}s. Shorts here are 25-45s, so change the script.`);
+if (timing.duration < 20 || timing.duration > 45) stop(`the voice runs ${timing.duration}s. Shorts here are 20-45s, so change the script.`);
 
 // 3. sound and page
 run(py, ['tools/sound.py', `${dir}/story.json`, out]);
