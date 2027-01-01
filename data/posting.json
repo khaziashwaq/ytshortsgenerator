@@ -10,8 +10,8 @@
     },
     {
       "id": "2027-01-01-gas-nozzle",
-      "state": "on hold",
-      "publishAt": "2027-01-03T16:00:00Z"
+      "state": "approved",
+      "publishAt": "private"
     }
   ],
   "signIn": "working"
