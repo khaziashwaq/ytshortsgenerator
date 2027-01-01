@@ -93,3 +93,39 @@ export function makeArrow(parent, color = C.load, scale = 1) {
   g.scale.setScalar(scale); return g;
 }
 export { ghost };
+
+/** Hatchback, nose toward +z, wheels on y = 0. The fuel filler is on the +x side; `filler` is its place in car space. */
+export function makeCar(scene, { color = '#2f7fe0' } = {}) {
+  const g = group(scene), paint = mat(color), glass = mat('#31536b');
+  mesh(box(2, 0.85, 4.6, 0.22), paint, g, [0, 0.95, 0]); mesh(box(1.72, 0.85, 2.7, 0.25), paint, g, [0, 1.72, -0.55]);
+  for (const s of [-1, 1]) {
+    for (const [z, d] of [[0.1, 1], [-1.1, 1.05]]) mesh(box(0.06, 0.52, d, 0.05), glass, g, [s * 0.86, 1.76, z]);
+    mesh(box(0.05, 0.05, 0.3, 0.02), metal('#dfe4e8'), g, [s * 1.0, 1.15, -0.35]); mesh(cyl(0.17, 0.1), mat('#fff6d2', { emissive: '#fff0b0', emissiveIntensity: 0.8 }), g, [s * 0.68, 1.05, 2.3], [Math.PI / 2, 0, 0]);
+    for (const z of [1.45, -1.45]) wheel(g, [s * 0.88, 0.5, z], 0.5, 0.36);
+  }
+  mesh(box(1.5, 0.55, 0.06, 0.04), glass, g, [0, 1.76, 0.83]); mesh(box(1.9, 0.22, 0.2, 0.08), metal('#d8dde1'), g, [0, 0.68, 2.28]);
+  const filler = [1.0, 1.15, -1.75];
+  mesh(cyl(0.16, 0.05), '#15161a', g, filler, [0, 0, Math.PI / 2]); mesh(box(0.05, 0.42, 0.42, 0.06), paint, g, [1.16, 1.15, -2.02], [0, 0.9, 0]);
+  return { g, filler };
+}
+
+/** Gas pump facing +z. show(text) changes the price on its screen. */
+export function makePump(scene, prices) {
+  const g = group(scene);
+  mesh(box(1.9, 0.2, 1.4), '#c9c6bd', g, [0, 0.1, 0]); mesh(box(1.4, 3.1, 0.9, 0.12), C.red, g, [0, 1.75, 0]); mesh(box(1.5, 0.5, 1, 0.1), '#ffffff', g, [0, 3.4, 0]);
+  sign('GAS, PROBABLY', { w: 1.3, h: 0.34, fg: C.red, bg: '#ffffff', parent: g, pos: [0, 3.4, 0.51] });
+  mesh(box(1.14, 0.72, 0.08, 0.05), '#15161a', g, [0, 2.6, 0.45]); mesh(box(1.1, 0.9, 0.06, 0.05), '#f7f5ef', g, [0, 1.5, 0.45]);
+  const screens = Object.fromEntries(prices.map((p) => [p, sign(p, { w: 1, h: 0.56, bg: '#1f3a24', fg: '#7dff8a', size: 0.7, parent: g, pos: [0, 2.6, 0.5] })]));
+  return { g, show(text) { for (const p in screens) screens[p].visible = p === text; } };
+}
+
+/** Gas nozzle. Spout along +x with its tip at 0.75, held near x = -0.5. point() puts the tip somewhere. */
+export function makeNozzle(scene) {
+  const g = group(scene), dark = mat('#343943');
+  mesh(cyl(0.065, 0.75, 0.065, 28), metal('#c6ccd1'), g, [0.37, 0, 0], [0, 0, -Math.PI / 2]); mesh(cyl(0.05, 0.02), '#15161a', g, [0.755, 0, 0], [0, 0, -Math.PI / 2]);
+  const hole = mesh(ball(0.02, 16), '#0a0a0c', g, [0.62, 0, 0.055]);
+  mesh(box(0.42, 0.3, 0.24, 0.08), dark, g, [-0.15, 0.02, 0]); mesh(box(0.62, 0.17, 0.18, 0.07), dark, g, [-0.58, 0.07, 0]);
+  const lever = mesh(box(0.5, 0.05, 0.1, 0.02), metal('#e0e4e8'), g, [-0.5, -0.12, 0], [0, 0, 0.12]); mesh(box(0.66, 0.04, 0.12, 0.02), dark, g, [-0.52, -0.26, 0]); mesh(box(0.05, 0.3, 0.12, 0.02), dark, g, [-0.84, -0.12, 0]);
+  const X = new T.Vector3(1, 0, 0);
+  return { g, hole, lever, point(tip, dir) { g.visible = true; const d = new T.Vector3(...dir).normalize(); g.quaternion.setFromUnitVectors(X, d); g.position.set(...tip).addScaledVector(d, -0.75 * g.scale.x); return (x, y = 0) => new T.Vector3(x, y, 0).multiplyScalar(g.scale.x).applyQuaternion(g.quaternion).add(g.position).toArray(); } };
+}

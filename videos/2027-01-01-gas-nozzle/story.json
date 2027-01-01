@@ -1,0 +1,29 @@
+{
+  "title": "This Tiny Hole Knows When Your Gas Tank Is Full",
+  "topic": "Automatic gas nozzle shutoff: a small hole, suction and a diaphragm",
+  "shape": "hidden-hero",
+  "titlePattern": "tiny-part-knows",
+  "ending": "expensive-lesson",
+  "voice": "bm_george", "speed": 1.4, "tail": 0.7,
+  "lines": [
+    { "say": "This is a gas station without one tiny hole.", "shots": ["geyser"], "key": ["tiny", "hole"], "sfx": ["gush", {"name": "splat", "at": "without"}], "call": {"text": "Too full", "color": "red", "at": -0.3, "for": 1.5, "y": 7} },
+    { "say": "It's right here, near the tip of the nozzle.", "shots": ["tip"], "key": ["here"], "sfx": [{"name": "chime", "at": "here"}], "call": {"text": "This one", "at": "here", "for": 1.5, "y": 10} },
+    { "say": "No camera. No computer. So how does a hole know your tank is full?", "shots": ["peer", ["wonder", "So"]], "key": ["know"], "sfx": [{"name": "tick", "at": "camera"}, {"name": "tick", "at": "computer"}, {"name": "creak", "at": "know"}] },
+    { "say": "Fuel races through the nozzle, and that pulls air in through the hole.", "shots": ["flow", ["air", "pulls"]], "key": ["air", "pulls"], "sfx": [{"name": "gush", "at": "races", "gain": 0.6}, {"name": "slurp", "at": "air"}], "call": {"text": "Air goes in", "color": "white", "at": "air", "for": 1.5, "y": 8} },
+    { "say": "Easy. Like a straw in an empty glass.", "shots": ["straw"], "key": ["straw"], "sfx": [{"name": "slurp", "at": "straw"}] },
+    { "say": "Then the tank fills up, and fuel covers the hole.", "shots": ["rise"], "key": ["covers"], "sfx": [{"name": "gush", "at": "fills", "gain": 0.6}, {"name": "puff", "at": "covers"}], "call": {"text": "Blocked", "color": "red", "at": "covers", "for": 1.2, "y": 8} },
+    { "say": "Now it's sucking on a blocked straw. So the suction grabs a rubber disc instead.", "shots": ["blocked", ["disc", "So"]], "key": ["blocked", "disc"], "sfx": [{"name": "slurp", "at": "sucking"}, {"name": "creak", "at": "grabs"}], "call": {"text": "Rubber disc", "at": "rubber", "for": 1.4, "y": 6} },
+    { "say": "The disc trips a latch, and click. The pump stops.", "shots": ["latch"], "key": ["click"], "sfx": [{"name": "click", "at": "click"}], "gap": 0.3, "call": {"text": "Click", "color": "green", "at": "click", "for": 1.2, "y": 6} },
+    { "say": "That's also why it clicks too early. One splash on the hole, and it thinks you're full.", "shots": ["annoyed", ["splash", "One"]], "key": ["early", "splash"], "sfx": [{"name": "click", "at": "clicks"}, {"name": "splat", "at": "splash"}, {"name": "click", "at": "thinks"}] },
+    { "say": "So when it clicks for real, stop. Otto wanted a nice round number, so he kept squeezing.", "shots": ["full", ["round", "Otto"]], "key": ["stop", "round"], "sfx": [{"name": "click", "at": "clicks"}, {"name": "tick", "at": "nice"}, {"name": "tick", "at": "round"}, {"name": "tick", "at": "number"}, {"name": "splat", "at": "squeezing"}] },
+    { "say": "He got one. From the mechanic.", "shots": ["proud", ["bill", "From"]], "key": ["mechanic"], "sfx": [{"name": "chime", "at": "one"}, {"name": "thud", "at": "From"}], "gap": 0.2 }
+  ],
+  "sources": [
+    { "claim": "Fuel flow makes suction that draws air through a small hole near the tip; when fuel covers it, the suction trips the shutoff", "url": "https://auto.howstuffworks.com/question25.htm" },
+    { "claim": "The shutoff is mechanical and uses the Venturi effect", "url": "https://www.hagerty.com/media/maintenance-and-tech/how-the-venturi-effect-enables-gas-pump-shutoffs-and-carburetors/" },
+    { "claim": "No transistors or sensors, only levers and suction", "url": "https://www.scienceabc.com/pure-sciences/how-does-the-gas-pump-automatically-shut-off-when-the-tank-is-full.html" },
+    { "claim": "Splashback over the hole makes the nozzle click off early", "url": "https://www.mentalfloss.com/article/624098/reason-why-gas-pump-nozzle-always-shuts-off" },
+    { "claim": "Topping off can soak the charcoal canister and lead to a repair costing hundreds of dollars", "url": "https://www.consumerreports.org/car-maintenance/should-you-top-off-your-cars-gas-tank-a1176503026" }
+  ],
+  "jokes": ["The fuel fountain", "Grandma as the mechanic"]
+}

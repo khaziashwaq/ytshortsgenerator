@@ -4,5 +4,6 @@
   {"id": "nuclear", "date": "2026-12-23", "title": "The World's Most Complicated Kettle", "shape": "bad-build", "titlePattern": "worlds-most", "ending": "grandma-loop", "opening": "Your nuclear reactor is overheating."},
   {"id": "airbag-suit", "date": "2026-12-24", "title": "Why This Suit Explodes Before You Hit the Ground", "shape": "bad-build", "titlePattern": "why-this", "ending": "grandma-loop", "opening": "Otto just fell off a motorbike at 200 miles an hour, in a T-shirt."},
   {"id": "oil-well-fire", "date": "2026-12-27", "title": "He Put Out a Fire With Dynamite", "shape": "rival", "titlePattern": "he-did-something-wrong", "ending": "grandma-loop", "opening": "There's a giant fire, so Otto orders more dynamite."},
-  {"id": "2026-12-30-truck-brakes", "date": "2026-12-30", "title": "Losing Its Brakes Made This Truck Stop", "shape": "mystery", "titlePattern": "cause-that-should-be-opposite", "ending": "own-goal", "opening": "Otto is on a moving truck, and he just tore off its air hose."}
+  {"id": "2026-12-30-truck-brakes", "date": "2026-12-30", "title": "Losing Its Brakes Made This Truck Stop", "shape": "mystery", "titlePattern": "cause-that-should-be-opposite", "ending": "own-goal", "opening": "Otto is on a moving truck, and he just tore off its air hose."},
+  {"id": "2027-01-01-gas-nozzle", "date": "2027-01-01", "title": "This Tiny Hole Knows When Your Gas Tank Is Full", "shape": "hidden-hero", "titlePattern": "tiny-part-knows", "ending": "expensive-lesson", "opening": "This is a gas station without one tiny hole."}
 ]

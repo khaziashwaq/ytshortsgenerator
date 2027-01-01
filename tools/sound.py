@@ -54,6 +54,10 @@ FX = {
     "buzzer": lambda: np.concatenate([np.sign(np.sin(2 * np.pi * 440 * T(0.13))) * 0.22, np.zeros(int(0.07 * SR))] * 4),
     "rumble": lambda: env(band(noise(1.8), 35, 170), 0.1, 1.2) * 3.2,
     "creak": lambda: env(np.sign(np.sin(2 * np.pi * np.cumsum(60 + 45 * np.sin(2 * np.pi * 2.1 * T(0.7))) / SR)) * 0.4 + 0.0, 0.05, 1.5) * 0.4,
+    "click": lambda: add(env(band(noise(0.05), 1500, 9000), 0.0004, 7) * 1.5, later(add(env(tone(900, 420, 0.07), 0.0005, 6), env(band(noise(0.05), 900, 7000), 0.0004, 7)), 0.045)),
+    "gush": lambda: env(band(noise(1.5), 250, 2600) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * T(1.5))), 0.03, 1.3) * 0.9,
+    "splat": lambda: add(env(band(noise(0.3), 250, 3200), 0.001, 6) * 1.2, env(tone(320, 90, 0.16, 0.5), 0.001, 6) * 0.7),
+    "slurp": lambda: env(band(noise(0.7), 700, 3000) * (0.55 + 0.45 * np.sin(2 * np.pi * 21 * T(0.7))), 0.05, 1.5) * 1.1,
     "tick": lambda: env(tone(1900, 1700, 0.04), 0.0005, 6) * 0.5,
 }
 
