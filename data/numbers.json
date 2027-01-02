@@ -1,0 +1,77 @@
+{
+ "channel": [
+  {
+   "at": "2027-01-02T08:37:15.423Z",
+   "subscribers": 9,
+   "views": 66
+  }
+ ],
+ "videos": {
+  "Zg_tK-2KV9o": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 0,
+     "likes": 0
+    }
+   ],
+   "title": "This Tiny Hole Knows When Your Gas Tank Is Full",
+   "publishedAt": "2027-01-01T16:21:21Z"
+  },
+  "1H4zH4GQEEU": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 4,
+     "likes": 0
+    }
+   ],
+   "title": "Losing Its Brakes Made This Truck Stop",
+   "publishedAt": "2027-01-01T07:52:44Z"
+  },
+  "ZrylZiYPkBo": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 6,
+     "likes": 1
+    }
+   ],
+   "title": "He put out a fire with dynamite",
+   "publishedAt": "2026-12-27T06:32:35Z"
+  },
+  "vyU3GjsmHQk": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 4,
+     "likes": 1
+    }
+   ],
+   "title": "how to build a reactor badly",
+   "publishedAt": "2026-12-26T20:08:25Z"
+  },
+  "EQJCgzv5fV4": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 7,
+     "likes": 1
+    }
+   ],
+   "title": "How a Bedsheet Becomes a Parachute (Badly)",
+   "publishedAt": "2026-12-23T16:47:23Z"
+  },
+  "9TzX-F5troc": {
+   "snaps": [
+    {
+     "at": "2027-01-02T08:37:15.423Z",
+     "views": 45,
+     "likes": 4
+    }
+   ],
+   "title": "Gravity Works. This Elevator Doesn't.",
+   "publishedAt": "2026-12-23T06:38:36Z"
+  }
+ }
+}
