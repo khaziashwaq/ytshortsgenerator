@@ -21,12 +21,14 @@
       "state": "scheduled",
       "publishAt": "2027-01-02T16:00:00Z",
       "videoId": "7FSyw1medqg",
-      "onYouTube": "private, uploaded"
+      "onYouTube": "private, processed"
     },
     {
       "id": "2027-01-03-riderless-bike",
-      "state": "approved",
-      "publishAt": "2027-01-03T16:00:00Z"
+      "state": "scheduled",
+      "publishAt": "2027-01-03T16:00:00Z",
+      "videoId": "2GBTsT7bnPM",
+      "onYouTube": "private, uploaded"
     }
   ],
   "signIn": "working"
