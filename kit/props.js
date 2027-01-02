@@ -1,13 +1,14 @@
 // Reusable scenery and machines. Each maker returns a group plus the parts a scene may move.
-import { T, C, mat, metal, glow, ghost, mesh, box, ball, cyl, group, rnd, sign, clamp, studioFloor } from './stage.js';
+import { T, C, mat, metal, glow, ghost, between, mesh, box, ball, cyl, group, rnd, sign, clamp, studioFloor } from './stage.js';
 
 /** Grass, a road along z, houses, trees and clouds. scroll moves the world to fake driving. */
-export function makeTown(scene) {
+export function makeTown(scene, { park = false } = {}) { // park: a paved path and no cars' road
   const g = group(scene), moving = group(g);
   for (let i = -14; i < 14; i++) mesh(new T.PlaneGeometry(120, 6), mat(i & 1 ? C.grassA : C.grassB, { roughness: 0.95 }), moving, [0, -0.02, i * 6], [-Math.PI / 2, 0, 0]);
-  mesh(new T.PlaneGeometry(9, 200), mat(C.road, { roughness: 0.95 }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
-  for (const s of [-1, 1]) { mesh(new T.PlaneGeometry(0.16, 200), '#f1efe6', g, [s * 4.1, 0.01, 0], [-Math.PI / 2, 0, 0]); mesh(box(0.35, 0.16, 200, 0.04), '#c9c6bd', g, [s * 4.7, 0.06, 0]); }
-  for (let i = -14; i < 14; i++) mesh(new T.PlaneGeometry(0.18, 2.6), '#f1efe6', moving, [0, 0.012, i * 6], [-Math.PI / 2, 0, 0]);
+  mesh(new T.PlaneGeometry(9, 200), mat(park ? '#e3c592' : C.road, { roughness: 0.95 }), g, [0, 0, 0], [-Math.PI / 2, 0, 0]);
+  for (const s of [-1, 1]) { if (!park) mesh(new T.PlaneGeometry(0.16, 200), '#f1efe6', g, [s * 4.1, 0.01, 0], [-Math.PI / 2, 0, 0]); mesh(box(0.35, 0.16, 200, 0.04), '#c9c6bd', g, [s * 4.7, 0.06, 0]); }
+  if (park) for (let i = -42; i < 42; i++) mesh(new T.PlaneGeometry(9, 0.07), '#c9a870', moving, [0, 0.012, i * 2], [-Math.PI / 2, 0, 0]);
+  else for (let i = -14; i < 14; i++) mesh(new T.PlaneGeometry(0.18, 2.6), '#f1efe6', moving, [0, 0.012, i * 6], [-Math.PI / 2, 0, 0]);
   const far = group(g), sides = { '-1': group(far), 1: group(far) };
   const wall = ['#f2e6cf', '#dfe8ea', '#f3d9c4', '#e6e0f0', '#d9ead3'];
   for (let i = 0; i < 22; i++) {
@@ -156,4 +157,31 @@ export function makeRibbon(scene, color = '#ffffff') {
     c.forEach((p, i) => { v.push(p.x - w / 2, p.y, p.z, p.x + w / 2, p.y, p.z); if (i) { const k = i * 2; ix.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
     m.geometry.dispose(); m.geometry = new T.BufferGeometry(); m.geometry.setAttribute('position', new T.Float32BufferAttribute(v, 3)); m.geometry.setIndex(ix); m.geometry.computeVertexNormals();
   } };
+}
+
+/** Bicycle, nose toward +z, wheels on y = 0, saddle top at y = 1.72. pose() leans and steers toward +x when positive. */
+export function makeBike(scene, { color = C.red, training = false, counter = false } = {}) {
+  const g = group(scene), paint = mat(color), steel = metal('#c6ccd1'), rod = (p, a, b, r, m = paint) => between(mesh(cyl(r, 1, r, 16), m, p), new T.Vector3(...a), new T.Vector3(...b));
+  const spins = [], wheelAt = (p, pos) => {
+    const s = group(p, pos); mesh(new T.TorusGeometry(0.56, 0.075, 12, 44), '#24252b', s, [0, 0, 0], [0, Math.PI / 2, 0]); mesh(cyl(0.09, 0.2), steel, s, [0, 0, 0], [0, 0, Math.PI / 2]);
+    for (let i = 0; i < 6; i++) mesh(box(0.025, 1.06, 0.025, 0.01), '#e9eef2', s, [0, 0, 0], [i * Math.PI / 6, 0, 0]); mesh(box(0.05, 0.16, 0.2, 0.02), C.yellow, s, [0, 0.36, 0]); spins.push([s, 1]);
+    if (counter) { const d = group(p, [pos[0] + 0.24, pos[1], pos[2]]); mesh(cyl(0.42, 0.06), '#39e653', d, [0, 0, 0], [0, 0, Math.PI / 2]); for (let i = 0; i < 3; i++) mesh(box(0.05, 0.74, 0.1, 0.02), '#ffffff', d, [0.02, 0, 0], [i * Math.PI / 3, 0, 0]); spins.push([d, -1]); }
+  };
+  const rear = [0, 0.635, -1.05], bb = [0, 0.62, -0.12], seat = [0, 1.45, -0.48], top = [0, 1.48, 0.69], low = [0, 1.2, 0.78];
+  rod(g, bb, seat, 0.06); rod(g, seat, top, 0.06); rod(g, bb, low, 0.07); rod(g, top, low, 0.085); rod(g, seat, [0, 1.66, -0.55], 0.04, steel);
+  for (const x of [-0.13, 0.13]) { rod(g, [x, rear[1], rear[2]], [x * 0.5, 1.4, -0.47], 0.032); rod(g, [x, rear[1], rear[2]], [x * 0.5, 0.62, -0.14], 0.032); }
+  mesh(ball(0.2, 20), '#33343c', g, [0, 1.68, -0.66], [0, 0, 0], [1, 0.4, 0.9]); mesh(ball(0.12, 16), '#33343c', g, [0, 1.68, -0.42], [0, 0, 0], [0.8, 0.45, 1.6]);
+  wheelAt(g, rear); const crank = group(g, bb); mesh(cyl(0.17, 0.05), steel, crank, [0.1, 0, 0], [0, 0, Math.PI / 2]);
+  for (const s of [-1, 1]) { mesh(box(0.04, 0.34, 0.06, 0.02), steel, crank, [s * 0.16, s * 0.15, 0]); mesh(box(0.2, 0.05, 0.16, 0.02), '#33343c', crank, [s * 0.28, s * 0.3, 0]); }
+  const axis = group(g, [0, 1.35, 0.73]); axis.rotation.x = -0.32; const fork = group(axis);
+  for (const x of [-0.12, 0.12]) rod(fork, [x, -0.17, 0], [x, -0.79, 0.075], 0.035); mesh(box(0.34, 0.08, 0.14, 0.03), paint, fork, [0, -0.17, 0]); wheelAt(fork, [0, -0.78, 0.075]);
+  rod(fork, [0, 0.1, 0], [0, 0.42, 0], 0.045, steel); rod(fork, [-0.46, 0.44, -0.05], [0.46, 0.44, -0.05], 0.04, steel); for (const s of [-1, 1]) mesh(cyl(0.065, 0.24), '#33343c', fork, [s * 0.46, 0.44, -0.05], [0, 0, Math.PI / 2]);
+  mesh(ball(0.085, 16), C.yellow, fork, [0.2, 0.52, -0.02]);
+  if (training) for (const s of [-1, 1]) { rod(g, [s * 0.14, 0.6, -1.05], [s * 0.8, 0.26, -1.05], 0.035, steel); const w = group(g, [s * 0.86, 0.23, -1.05]); mesh(new T.TorusGeometry(0.17, 0.06, 10, 28), '#24252b', w, [0, 0, 0], [0, Math.PI / 2, 0]); mesh(cyl(0.13, 0.05), C.yellow, w, [0, 0, 0], [0, 0, Math.PI / 2]); }
+  return { g, pose({ at = [0, 0, 0], turn = 0, lean = 0, steer = 0, roll = 0, scale = 1, pedal = 0 } = {}) { g.visible = true; g.position.set(...at); g.rotation.set(0, turn, -lean, 'YXZ'); g.scale.setScalar(scale); fork.rotation.y = steer; spins.forEach(([s, k]) => { s.rotation.x = roll * k; }); crank.rotation.x = pedal; } };
+}
+/** Bike helmet for a person from people.js. */
+export function makeHelmet(person, color = C.yellow) {
+  const h = group(person.head, [0, 0.16, -0.04]); mesh(new T.SphereGeometry(0.74, 36, 16, 0, Math.PI * 2, 0, Math.PI * 0.44), color, h, [0, 0, 0], [-0.16, 0, 0], [1, 0.92, 1.08]);
+  for (const x of [-0.25, 0, 0.25]) mesh(box(0.09, 0.05, 0.62, 0.02), '#33343c', h, [x, 0.66 - Math.abs(x) * 0.25, 0.1], [0.12, 0, -x * 0.5]); return h;
 }

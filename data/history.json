@@ -6,5 +6,6 @@
   {"id": "oil-well-fire", "date": "2026-12-27", "title": "He Put Out a Fire With Dynamite", "shape": "rival", "titlePattern": "he-did-something-wrong", "ending": "grandma-loop", "opening": "There's a giant fire, so Otto orders more dynamite."},
   {"id": "2026-12-30-truck-brakes", "date": "2026-12-30", "title": "Losing Its Brakes Made This Truck Stop", "shape": "mystery", "titlePattern": "cause-that-should-be-opposite", "ending": "own-goal", "opening": "Otto is on a moving truck, and he just tore off its air hose."},
   {"id": "2027-01-01-gas-nozzle", "date": "2027-01-01", "title": "This Tiny Hole Knows When Your Gas Tank Is Full", "shape": "hidden-hero", "titlePattern": "tiny-part-knows", "ending": "expensive-lesson", "opening": "This is a gas station without one tiny hole."},
-  {"id": "2027-01-02-toilet-flush", "date": "2027-01-02", "title": "Why Does a Toilet Burp?", "shape": "mystery", "titlePattern": "why-does-silly-question", "ending": "blamed-otto", "opening": "A toilet has no motor. So what is pulling so hard?"}
+  {"id": "2027-01-02-toilet-flush", "date": "2027-01-02", "title": "Why Does a Toilet Burp?", "shape": "mystery", "titlePattern": "why-does-silly-question", "ending": "blamed-otto", "opening": "A toilet has no motor. So what is pulling so hard?"},
+  {"id": "2027-01-03-riderless-bike", "date": "2027-01-03", "title": "How Does a Bike Ride Without a Rider?", "shape": "myth", "titlePattern": "how-does-impossible-thing", "ending": "machine-beats-otto", "opening": "Otto's bike is riding away. Without Otto."}
 ]

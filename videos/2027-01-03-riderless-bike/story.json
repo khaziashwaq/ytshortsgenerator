@@ -1,0 +1,22 @@
+{
+  "title": "How Does a Bike Ride Without a Rider?",
+  "topic": "Riderless bike: it steers into its own fall, which brings the wheels back underneath",
+  "shape": "myth", "titlePattern": "how-does-impossible-thing", "ending": "machine-beats-otto",
+  "voice": "bm_george", "speed": 1.35, "tail": 0.8,
+  "lines": [
+    { "say": "Otto's bike is riding away. Without Otto.", "shots": ["away"], "key": ["Without"], "sfx": ["whoosh", {"name": "chime", "at": "away"}], "call": {"text": "Hey!", "at": 0.1, "for": 1.2, "y": 7} },
+    { "say": "No hands. No feet. So why doesn't it fall over?", "shots": ["alone", ["peek", "why"]], "key": ["hands", "feet", "fall"], "sfx": [{"name": "pop", "at": "hands"}, {"name": "pop", "at": "feet"}, {"name": "creak", "at": "fall"}] },
+    { "say": "Is it the spinning wheels? Scientists built a bike that cancels the spin. It still stayed up!", "shots": ["spin", ["lab", "Scientists"], ["labGo", "still"]], "key": ["spinning", "cancels", "up"], "sfx": [{"name": "whoosh", "at": "spinning"}, {"name": "clunk", "at": "cancels"}, {"name": "chime", "at": "up"}], "call": {"text": "Spin cancelled", "at": "cancels", "for": 1.4, "y": 7} },
+    { "say": "The real trick is up front. When the bike tips, the front wheel turns the same way.", "shots": ["front", ["tip", "When"]], "key": ["front", "tips", "turns"], "sfx": [{"name": "click", "at": "front"}, {"name": "creak", "at": "tips"}, {"name": "whoosh", "at": "turns"}] },
+    { "say": "That rolls the wheels back under the bike. Caught it!", "shots": ["under"], "key": ["under", "Caught"], "sfx": [{"name": "whoosh", "at": "rolls"}, {"name": "boing", "at": "Caught"}], "call": {"text": "Caught!", "at": "Caught", "for": 1.2, "y": 7} },
+    { "say": "Like balancing a broom on your hand. It tips, you scoot under it.", "shots": ["broom"], "key": ["broom", "scoot"], "sfx": [{"name": "creak", "at": "tips"}, {"name": "whoosh", "at": "scoot"}] },
+    { "say": "Tip, steer, catch. Tip, steer, catch. Too slow, and it flops.", "shots": ["snake", ["flop", "Too"]], "key": ["catch", "flops"], "sfx": [{"name": "tick", "at": "Tip"}, {"name": "tick", "at": "steer"}, {"name": "tick", "at": "catch"}, {"name": "crash", "at": "flops", "gain": 0.6}] },
+    { "say": "So a rolling bike already knows how to balance. Otto is still learning.", "shots": ["pass", ["learn", "Otto"]], "key": ["balance", "learning"], "sfx": [{"name": "chime", "at": "rolling"}, {"name": "creak", "at": "Otto"}, {"name": "boing", "at": "learning"}] }
+  ],
+  "sources": [
+    { "claim": "A bike built to cancel wheel spin (and trail) still balanced itself above about 5 mph; bikes turn into the fall", "url": "https://www.eurekalert.org/news-releases/531650" },
+    { "claim": "Cornell: why bicycles balance themselves", "url": "https://news.cornell.edu/node/270218" },
+    { "claim": "What makes a riderless bike stable", "url": "https://www.scientificamerican.com/article/self-stable-bike/" }
+  ],
+  "jokes": ["The bike leaves", "Otto on training wheels while Grandma rides past"]
+}

@@ -22,6 +22,11 @@
       "publishAt": "2027-01-02T16:00:00Z",
       "videoId": "7FSyw1medqg",
       "onYouTube": "private, uploaded"
+    },
+    {
+      "id": "2027-01-03-riderless-bike",
+      "state": "approved",
+      "publishAt": "2027-01-03T16:00:00Z"
     }
   ],
   "signIn": "working"
