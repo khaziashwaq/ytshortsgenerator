@@ -6,7 +6,8 @@ The owner handed over the channel on 1 January 2027: one Short a day, no approva
 1. Pull the branch. Read `SKILL.md` (Free Pipeline section), `docs/strategy.md`, `videos.md` and `data/posting.json`.
 2. **Find the day.** Shorts go public at 16:00 UTC, one a day. Take the first day that has no post in `data/posting.json` and whose 16:00 UTC is at least 3 hours away. If that day is more than 2 days ahead, stop: enough is waiting.
 3. Look at earlier posts. If `signIn` is not `working`, or any post has an `error` or `warning`, or a past scheduled post is not `public`, tell the owner first. If the sign-in is broken, stop there.
-4. Run `npm run setup`.
+4. **Get today's numbers.** Run `date -u > data/numbers-ask.txt`, commit and push. Within about a minute GitHub updates `data/numbers.json`. Pull, then run `npm run numbers`. Use the weekly table in `docs/strategy.md`. If it fails, say so in the report and carry on: numbers never block a Short.
+5. Run `npm run setup`.
 
 ## 2. Make it
 1. Next unused topic in `docs/strategy.md`. If the list is used up, choose a new one by its rules. Check the facts on two reliable sites and save the links in `story.json`. If a fact is disputed, use the version both sites support, or take another topic.
@@ -31,4 +32,4 @@ Post only if all are true. Otherwise fix it, or skip the day and say why.
 4. If it failed, read the run's log and fix the cause. Never change a post that already has a `videoId`.
 
 ## 5. Report
-Three or four plain sentences: the title, when it goes public, the link, and anything the owner should know. Say that the sound was measured, not heard. Every seventh Short, ask for the Studio numbers of the last seven (views, Stayed to watch, average percentage viewed, subscribers). After the 14th Short in the plan, say that the 1-or-2-a-day decision is due.
+Three or four plain sentences: the title, when it goes public, the link, and anything the owner should know. Say that the sound was measured, not heard. Give subscribers, total views and the best Short so far, with the change since yesterday. Never ask the owner for views, likes or subscribers. Every seventh Short, ask for one Studio screenshot showing Stayed to watch and average percentage viewed, because this sign-in cannot read those. After the 14th Short in the plan, say that the 1-or-2-a-day decision is due.

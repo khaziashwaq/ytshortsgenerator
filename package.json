@@ -5,7 +5,8 @@
   "scripts": {
     "setup": "bash tools/setup.sh",
     "test": "node --test tests/*.test.mjs",
-    "make": "node tools/make.mjs"
+    "make": "node tools/make.mjs",
+    "numbers": "node tools/numbers.mjs"
   },
   "dependencies": {
     "@fontsource/montserrat": "^6.0.2",

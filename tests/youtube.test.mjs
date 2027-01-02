@@ -9,6 +9,9 @@ function fake({ channel = 'ME', titles = ['Old One'], tokenOk = true } = {}) {
   return { calls, fetch: async (url, init = {}) => {
     calls.push({ url: String(url), init });
     if (url.includes('/token')) return tokenOk ? reply({ access_token: 'A' }) : reply({ error: 'invalid_grant', error_description: 'Token has been expired or revoked.' }, false);
+    if (url.includes('channels?part=statistics')) return reply({ items: [{ statistics: { subscriberCount: '9', viewCount: '61', hiddenSubscriberCount: false } }] });
+    if (url.includes('playlistItems?part=contentDetails')) return reply({ items: [{ contentDetails: { videoId: 'a' } }, { contentDetails: { videoId: 'b' } }] });
+    if (url.includes('videos?part=snippet,status,statistics')) return reply({ items: [{ id: 'a', snippet: { title: 'A', publishedAt: '2027-01-01T00:00:00Z' }, status: { privacyStatus: 'public' }, statistics: { viewCount: '45' } }, { id: 'b', snippet: { title: 'B', publishedAt: '2027-01-01T00:00:00Z' }, status: { privacyStatus: 'private' }, statistics: {} }] });
     if (url.includes('/channels')) return reply({ items: [{ id: channel, contentDetails: { relatedPlaylists: { uploads: 'UP' } } }] });
     if (url.includes('playlistItems')) { const second = url.includes('pageToken=2'); return reply({ items: (second ? titles.slice(1) : titles.slice(0, 1)).map((title, i) => ({ snippet: { title, resourceId: { videoId: `v${i}${second ? 'b' : 'a'}` } } })), nextPageToken: !second && titles.length > 1 ? '2' : undefined }); }
     if (url.includes('v3/videos?part=status&')) return reply({ items: [{ id: 'a', status: { privacyStatus: 'private', uploadStatus: 'processed' } }] });
@@ -24,6 +27,7 @@ test('every video folder has a title YouTube accepts, and no description', () =>
 });
 test('a bad title is refused', () => assert.throws(() => details({ title: 'a < b' }), /title/));
 test('reports what YouTube says, and missing videos', async () => assert.deepEqual(await (await open(fake())).check(['a', 'b']), { a: 'private, processed', b: 'not found' }));
+test('reads the numbers of public videos only', async () => assert.deepEqual(await (await open(fake())).numbers(), { subscribers: 9, views: 61, videos: [{ id: 'a', title: 'A', publishedAt: '2027-01-01T00:00:00Z', views: 45, likes: 0 }] }));
 test('only approved and rehearsal posts are picked up', () => assert.deepEqual(todo(['approved', 'posted', 'scheduled', 'rehearsal', 'rehearsed', undefined].map((state) => ({ state }))).map((p) => p.state), ['approved', 'rehearsal']));
 test('a future time is scheduled, a past one goes public', () => {
   assert.deepEqual(status('2027-01-02T16:00:00Z', false, now), { selfDeclaredMadeForKids: false, privacyStatus: 'private', publishAt: '2027-01-02T16:00:00.000Z' });

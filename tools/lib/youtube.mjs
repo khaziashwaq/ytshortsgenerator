@@ -48,6 +48,19 @@ export async function connect({ fetch, clientId, clientSecret, refreshToken, cha
       const r = await get(`videos?part=status&id=${ids.join(',')}`, 'Checking the videos'), got = Object.fromEntries(r.items.map((v) => [v.id, [v.status.privacyStatus, v.status.uploadStatus, v.status.failureReason ?? v.status.rejectionReason].filter(Boolean).join(', ')]));
       return Object.fromEntries(ids.map((id) => [id, got[id] ?? 'not found']));
     },
+    /** Subscribers and total views, plus views and likes of every public video on the channel. Reads only. */
+    async numbers() {
+      const c = (await get('channels?part=statistics&mine=true', 'Reading the channel numbers')).items[0].statistics, ids = [], videos = []; let page = '';
+      do {
+        const r = await get(`playlistItems?part=contentDetails&maxResults=50&playlistId=${mine.contentDetails.relatedPlaylists.uploads}${page && `&pageToken=${page}`}`, 'Reading the uploads');
+        ids.push(...r.items.map((v) => v.contentDetails.videoId)); page = r.nextPageToken ?? '';
+      } while (page);
+      for (let i = 0; i < ids.length; i += 50) {
+        const r = await get(`videos?part=snippet,status,statistics&id=${ids.slice(i, i + 50).join(',')}`, 'Reading the video numbers');
+        for (const v of r.items) if (v.status.privacyStatus === 'public') videos.push({ id: v.id, title: v.snippet.title, publishedAt: v.snippet.publishedAt, views: Number(v.statistics.viewCount ?? 0), likes: Number(v.statistics.likeCount ?? 0) });
+      }
+      return { subscribers: c.hiddenSubscriberCount ? null : Number(c.subscriberCount), views: Number(c.viewCount), videos };
+    },
     async upload(bytes, info, st) {
       const start = await ask(fetch, `${API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status`, {
         method: 'POST', headers: { ...auth, 'content-type': 'application/json; charset=UTF-8', 'x-upload-content-type': 'video/mp4', 'x-upload-content-length': String(bytes.length) },

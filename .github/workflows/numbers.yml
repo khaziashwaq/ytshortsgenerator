@@ -1,0 +1,26 @@
+# Reads the channel's views, likes and subscribers. Runs when data/numbers-ask.txt changes. Uploads and changes nothing on YouTube.
+name: Read channel numbers
+on:
+  push:
+    branches: [main, 'claude/beautiful-fermi-sgy06m']
+    paths: [data/numbers-ask.txt]
+concurrency: { group: numbers }
+permissions: { contents: write }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node tools/numbers.mjs --read
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/numbers.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record channel numbers"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
